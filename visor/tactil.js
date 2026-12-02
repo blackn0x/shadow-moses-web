@@ -4,7 +4,7 @@ import { PAD } from "./inventario.js";
 
 import { disposicionHud } from "./hud.js";
 
-import { tactil as cfg, alCambiar } from "./controles.js";
+import { tactil as cfg, alCambiar, mandoConectado } from "./controles.js";
 
 const $ = s => document.querySelector(s);
 
@@ -38,6 +38,10 @@ export class Tactil {
     this._clave = "";
     this._modo = "";
     this._oculto = null;
+    this._mandoUsado = false;
+    addEventListener("pointerdown", () => {
+      this._mandoUsado = false;
+    }, { capture: true, passive: true });
     document.body.classList.add("tactil");
     this._seguras();
     this._palanca();
@@ -232,8 +236,24 @@ export class Tactil {
       inv.botonVR(g.bit, false);
     }
   }
+  _ocultarControles() {
+    if (cfg.visibilidad !== "auto") return cfg.visibilidad === "off";
+    const mando = mandoConectado();
+    if (!mando) {
+      this._mandoUsado = false;
+    } else if (mando.buttons.some(boton => boton.pressed) || mando.axes.some(eje => Math.abs(eje) > .35)) {
+      this._mandoUsado = true;
+    }
+    return this._mandoUsado;
+  }
+
   cuadro(e) {
-    const oculto = !!(e.titulo || e.partida || e.xr || e.codec || e.gameOver || e.menu || e.catalogo || e.cine && !e.camara);
+    const sinControles = this._ocultarControles() && !e.camara;
+    document.body.classList.toggle("tac-controles-ocultos", sinControles);
+    // Keep the Codec usable if Off was selected before a controller was detected.
+    const sinTeclasCodec = e.codec && sinControles && (cfg.visibilidad === "auto" || !!mandoConectado());
+    document.body.classList.toggle("tac-codec-oculto", !!sinTeclasCodec);
+    const oculto = sinControles || !!(e.titulo || e.partida || e.xr || e.codec || e.gameOver || e.menu || e.catalogo || e.cine && !e.camara);
     const modo = e.camara ? "camara" : e.juego ? "juego" : e.museo ? "museo" : "explorar";
     if (oculto !== this._oculto) {
       this._oculto = oculto;
@@ -246,7 +266,7 @@ export class Tactil {
       document.body.classList.toggle("tac-juego", modo === "juego");
       if (modo !== "juego") this._soltarTodo(true);
     }
-    const sinCam = e.xr || e.titulo || e.partida || !(e.camara || e.cine || e.juego) || !e.camara && (e.codec || e.radio || e.gameOver);
+    const sinCam = sinControles || e.xr || e.titulo || e.partida || !(e.camara || e.cine || e.juego) || !e.camara && (e.codec || e.radio || e.gameOver);
     if (this.cam && this.cam.hidden !== !!sinCam) this.cam.hidden = !!sinCam;
     if (oculto) return;
     const inv = this.c.inventario;

@@ -1,6 +1,6 @@
 import { ui } from "./ui-language.js";
 // MGS web — FeniXVOID · Project Ravenlight
-import { ACCIONES, NOMBRE_BOTON, ASIGNABLES, config, asignarTecla, asignarBoton, teclasDe, botonDe, tecla_reservada, bloquearEntrada, bloquearMando, mandosCrudos, vibraActiva, ponerVibra, vibrar, alCambiar, B, restaurarTeclado, restaurarMando, TIPOS_MANDO, NOMBRE_TIPO, detectarTipo, tipoMando, ponerTipoMando, nombreBotonMando, nombreAccionMando, mandoConectado, tactil, ponerTactil, restaurarTactil, quest, ponerQuest, asignarQuest, accionQuest, restaurarQuest, BOTONES_QUEST, ACCIONES_QUEST, ANGULOS_GIRO, VELOCIDADES_GIRO, ZONAS_MUERTAS, VIBRAS_QUEST, botonQuestDe, pasoLista, rotarQuest } from "./controles.js";
+import { ACCIONES, NOMBRE_BOTON, ASIGNABLES, config, asignarTecla, asignarBoton, teclasDe, botonDe, tecla_reservada, bloquearEntrada, bloquearMando, mandosCrudos, vibraActiva, ponerVibra, vibrar, alCambiar, B, restaurarTeclado, restaurarMando, TIPOS_MANDO, NOMBRE_TIPO, detectarTipo, tipoMando, ponerTipoMando, nombreBotonMando, nombreAccionMando, mandoConectado, tactil, VISIBILIDAD_TACTIL, ponerTactil, restaurarTactil, quest, ponerQuest, asignarQuest, accionQuest, restaurarQuest, BOTONES_QUEST, ACCIONES_QUEST, ANGULOS_GIRO, VELOCIDADES_GIRO, ZONAS_MUERTAS, VIBRAS_QUEST, botonQuestDe, pasoLista, rotarQuest } from "./controles.js";
 
 import { personajeNinja, textoNinjaAccion, textoNinjaQuest } from "./ninja_escenarios.js";
 
@@ -322,13 +322,21 @@ class PantallaControles {
       }, "Joystick, celular y Quest");
     } else if (p === "celular") {
       const T = tactil;
+      const etiquetas = {
+        auto: ui("Auto (ocultar al usar mando)"),
+        on: ui("Siempre visibles"),
+        off: ui("Ocultos")
+      };
+      op("t-visible", ui("Controles en pantalla"), () => etiquetas[T.visibilidad],
+        d => ponerTactil("visibilidad", paso(VISIBILIDAD_TACTIL, T.visibilidad, d, true)),
+        ui("El botón Menú sigue visible durante el juego."));
       op("t-tam", ui("Tamaño de los botones"), () => pct(T.tam), d => ponerTactil("tam", paso(L_TAM, T.tam, d)));
       op("t-opac", ui("Opacidad"), () => pct(T.opacidad), d => ponerTactil("opacidad", paso(L_OPAC, T.opacidad, d)));
-      op("t-zurdo", "Mano", () => T.zurdo ? "Zurdo" : "Diestro", () => ponerTactil("zurdo", !T.zurdo), ui("Zurdo: la palanca a la derecha y los botones a la izquierda"));
-      op("t-invy", "Invertir la vista (arriba/abajo)", () => siNo(T.invertirY), () => ponerTactil("invertirY", !T.invertirY));
-      op("t-invx", "Invertir la vista (izq./der.)", () => siNo(T.invertirX), () => ponerTactil("invertirX", !T.invertirX));
-      op("t-spal", "Sensibilidad de la palanca", () => pct(T.sensPalanca), d => ponerTactil("sensPalanca", paso(L_SENS_PAL, T.sensPalanca, d)), ui("Más = corre con menos recorrido"));
-      op("t-smir", "Sensibilidad de mirar", () => pct(T.sensMirar), d => ponerTactil("sensMirar", paso(L_SENS_MIR, T.sensMirar, d)), "Arrastrando el dedo");
+      op("t-zurdo", ui("Mano"), () => T.zurdo ? ui("Zurdo") : ui("Diestro"), () => ponerTactil("zurdo", !T.zurdo), ui("Zurdo: la palanca a la derecha y los botones a la izquierda"));
+      op("t-invy", ui("Invertir la vista (arriba/abajo)"), () => siNo(T.invertirY), () => ponerTactil("invertirY", !T.invertirY));
+      op("t-invx", ui("Invertir la vista (izq./der.)"), () => siNo(T.invertirX), () => ponerTactil("invertirX", !T.invertirX));
+      op("t-spal", ui("Sensibilidad de la palanca"), () => pct(T.sensPalanca), d => ponerTactil("sensPalanca", paso(L_SENS_PAL, T.sensPalanca, d)), ui("Más = corre con menos recorrido"));
+      op("t-smir", ui("Sensibilidad de mirar"), () => pct(T.sensMirar), d => ponerTactil("sensMirar", paso(L_SENS_MIR, T.sensMirar, d)), ui("Arrastrando el dedo"));
       op("t-vib", ui("Vibración al tocar"), () => siNo(T.vibraToque), () => {
         ponerTactil("vibraToque", !T.vibraToque);
         if (T.vibraToque) try {
@@ -343,7 +351,7 @@ class PantallaControles {
       op("q-giro", "Giro", () => quest.giro === "suave" ? "Suave" : "Por saltos", () => ponerQuest("giro", quest.giro === "suave" ? "saltos" : "suave"));
       if (quest.giro === "suave") op("q-vel", "Velocidad del giro", () => quest.velGiro + " °/s", d => ponerQuest("velGiro", paso(VELOCIDADES_GIRO, quest.velGiro, d))); else op("q-ang", ui("Ángulo de cada salto"), () => quest.angulo + "°", d => ponerQuest("angulo", paso(ANGULOS_GIRO, quest.angulo, d)));
       op("q-zona", "Zona muerta de las palancas", () => pct(quest.zonaMuerta), d => ponerQuest("zonaMuerta", paso(L_ZONA, quest.zonaMuerta, d)));
-      op("q-mano", ui("Mano hábil"), () => quest.zurdo ? "Zurdo" : "Diestro", () => ponerQuest("zurdo", !quest.zurdo), ui("Zurdo: se mueve con la palanca derecha y dispara con la izquierda (espeja todos los botones)"));
+      op("q-mano", ui("Mano hábil"), () => quest.zurdo ? ui("Zurdo") : ui("Diestro"), () => ponerQuest("zurdo", !quest.zurdo), ui("Zurdo: se mueve con la palanca derecha y dispara con la izquierda (espeja todos los botones)"));
       op("q-dir", "Moverse hacia", () => quest.dir === "mirada" ? "La mirada" : "El control", () => ponerQuest("dir", quest.dir === "mirada" ? "control" : "mirada"));
       op("q-vib", ui("Vibración de los controles"), () => quest.vibra > 0 ? pct(quest.vibra) : "No", d => ponerQuest("vibra", paso(L_VIBRA_Q, quest.vibra, d)));
     }

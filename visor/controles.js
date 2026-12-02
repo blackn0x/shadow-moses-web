@@ -333,7 +333,10 @@ export const nombreAscii = n => ASCII[n] ?? n;
 
 const CLAVE_TACTIL = "sm_tactil";
 
+export const VISIBILIDAD_TACTIL = Object.freeze(["auto", "on", "off"]);
+
 export const TACTIL_FABRICA = Object.freeze({
+  visibilidad: "auto",
   tam: 1,
   opacidad: 1,
   zurdo: false,
@@ -352,6 +355,7 @@ function cargarTactil() {
     const g = JSON.parse(leerLS(CLAVE_TACTIL) || "null");
     if (g) for (const k in c) if (typeof g[k] === typeof c[k]) c[k] = g[k];
   } catch {}
+  if (!VISIBILIDAD_TACTIL.includes(c.visibilidad)) c.visibilidad = TACTIL_FABRICA.visibilidad;
   return c;
 }
 
@@ -365,6 +369,7 @@ function avisar() {
 
 export function ponerTactil(k, v) {
   if (!(k in TACTIL_FABRICA) || typeof v !== typeof TACTIL_FABRICA[k]) return false;
+  if (k === "visibilidad" && !VISIBILIDAD_TACTIL.includes(v)) return false;
   tactil[k] = v;
   escribirLS(CLAVE_TACTIL, JSON.stringify(tactil));
   avisar();

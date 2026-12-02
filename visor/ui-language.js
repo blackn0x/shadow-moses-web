@@ -625,7 +625,20 @@ const catalog = {
   "CORRER": "RUN",
   "CAMINAR": "WALK",
   "MIRAR": "LOOK",
-  "Otros": "Other"
+  "Otros": "Other",
+  "Auto (ocultar al usar mando)": "Auto (hide when using a controller)",
+  "Siempre visibles": "Always on",
+  "Ocultos": "Off",
+  "Controles en pantalla": "On-screen controls",
+  "El botón Menú sigue visible durante el juego.": "The on-screen Menu button stays visible during gameplay.",
+  "Mano": "Handedness",
+  "Zurdo": "Left-handed",
+  "Diestro": "Right-handed",
+  "Invertir la vista (arriba/abajo)": "Invert vertical look",
+  "Invertir la vista (izq./der.)": "Invert horizontal look",
+  "Sensibilidad de la palanca": "Stick sensitivity",
+  "Sensibilidad de mirar": "Look sensitivity",
+  "Arrastrando el dedo": "When dragging on the screen"
 };
 export function ui(text) {
   return interfaceLanguage === "en" && Object.hasOwn(catalog, text) ? catalog[text] : text;
