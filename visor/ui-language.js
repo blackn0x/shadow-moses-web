@@ -624,7 +624,8 @@ const catalog = {
   "CREAR": "CREATE",
   "CORRER": "RUN",
   "CAMINAR": "WALK",
-  "MIRAR": "LOOK"
+  "MIRAR": "LOOK",
+  "Otros": "Other"
 };
 export function ui(text) {
   return interfaceLanguage === "en" && Object.hasOwn(catalog, text) ? catalog[text] : text;

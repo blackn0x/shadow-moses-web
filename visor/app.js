@@ -3236,13 +3236,13 @@ function llenarEscenarios() {
     Otros: []
   };
   for (const e of escenarios) {
-    const g = /^s\d/.test(e.id) ? ui("Juego") : /^d\d/.test(e.id) ? ui("Cinemáticas") : /^vr/.test(e.id) ? "VR Training" : "Otros";
+    const g = /^s\d/.test(e.id) ? "Juego" : /^d\d/.test(e.id) ? "Cinemáticas" : /^vr/.test(e.id) ? "VR Training" : "Otros";
     grupos[g].push(e);
   }
   for (const [g, es] of Object.entries(grupos)) {
     if (!es.length) continue;
     const og = document.createElement("optgroup");
-    og.label = g;
+    og.label = ui(g);
     for (const e of es) {
       const o = document.createElement("option");
       o.value = e.id;

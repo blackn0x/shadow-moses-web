@@ -175,7 +175,7 @@ export function textoAyuda({tactil: esTactil = TACTIL, catalogo: catalogo = fals
     return `Palanca (${T.zurdo ? ui("derecha") : ui("izquierda")}${ui("): poco = caminar, a fondo = correr · ○ golpe / acción · ✕ agacharse / cuerpo a tierra · □ arma (mantener = ráfaga; soltar = tirar la granada) · △ mantener = primera persona · ÍTEMS / ARMAS: mantener y elegir (un toque lo deja abierto) · CODEC · MENÚ · CÁM · arrastrar el dedo = mirar")}${T.invertirY || T.invertirX ? " (invertido)" : ""}${ui("\nTamaño, zurdo, sensibilidad: MENÚ > CONTROLES > CELULAR")}`;
   }
   if (catalogo) return `${ui("Arrastrá para girar · rueda = zoom · clic der. = mover\nL = luz · P = píxel · ")}${kTecla("start")}${ui(" = menú\n")}` + vr;
-  const mov = [ "adelante", ui("izquierda"), "atras", ui("derecha") ].map(k1).join(" ");
+  const mov = [ "adelante", "izquierda", "atras", "derecha" ].map(k1).join(" ");
   let t = `${ui("Clic = capturar mouse / DISPARAR (también ")}${kTecla("cuadrado")}) · ${kTecla("recargar")}${ui(" = recargar · ")}${k1("l2")}/${k1("r2")}${ui(" = ítems/armas (mantener) · ")}${k1("l1")}/${k1("r1")} = sacar/poner · ${mov} + mouse · ${kTecla("caminar")} = caminar despacio · ${kTecla("saltar")}${ui(" = saltar · O = modo Cámara\n")}` + `${kTecla("cruz")} = agacharse · ${kTecla("circulo")}${ui(" = golpe (de frente piña, de espaldas agarre, si no golpe a la pared) · ")}${kTecla("triangulo")}${ui(" = primera persona (mantener) · ")}${kTecla("select")}${ui(" = códec · ")}${kTecla("vista")} = cambiar vista · F = vuelo · ${kTecla("start")}${ui(" = menú")}`;
   const g = mandoConectado();
   if (g) {
@@ -453,7 +453,7 @@ class PantallaControles {
           const b = document.createElement("button");
           b.dataset.id = a.id;
           b.dataset.tipo = "tecla";
-          b.dataset.k = ui("tecla:") + a.id;
+          b.dataset.k = "tecla:" + a.id;
           const ks = teclasDe(a.id);
           b.textContent = ks.length ? ks.map(nombreTecla).join(" / ") : "—";
           if (this.esperando?.id === a.id && this.esperando.tipo === "tecla") {

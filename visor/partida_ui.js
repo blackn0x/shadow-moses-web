@@ -248,7 +248,7 @@ export class PartidaUI {
         titulo: "LOAD DATA",
         sub: "MEMORY CARD",
         filas: lista.map(f => this._filaRanura(f)),
-        botones: this.modoVR ? [ ui("VOLVER") ] : [ ui("IMPORTAR"), ui("EXPORTAR"), ui("VOLVER") ],
+        botones: this.modoVR ? [ "VOLVER" ] : [ "IMPORTAR", "EXPORTAR", "VOLVER" ],
         ayuda: ui("O CARGAR    X VOLVER"),
         cursor: cursor
       });
@@ -299,7 +299,7 @@ export class PartidaUI {
         sub: sub,
         subIdx: areaIdx,
         filas: lista.map(f => this._filaRanura(f)),
-        botones: this.modoVR ? [ ui("VOLVER") ] : [ ui("EXPORTAR"), ui("VOLVER") ],
+        botones: this.modoVR ? [ "VOLVER" ] : [ "EXPORTAR", "VOLVER" ],
         ayuda: ui("O GUARDAR    X VOLVER"),
         cursor: cursor
       });
@@ -519,7 +519,7 @@ export class PartidaUI {
       const d = document.createElement("button");
       d.type = "button";
       d.className = "pui-boton";
-      d.textContent = limpiar(b);
+      d.textContent = limpiar(ui(b));
       e.botones.appendChild(d);
       d.addEventListener("click", () => {
         if (this.estado?.nodos !== todos) return;
